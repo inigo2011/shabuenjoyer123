@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+
+            p {
+                width: fit-content;}        
+        }
+    </style>
+</head>
+<body onload="welcome()">
+    <h1>Welcome to My Interactive Page</h1>
+    
+    <p id="para1" onmouseover="Para1()" onmouseout="Para1Out()">
+        This is the 1st paragraph. Hover over it to change its background color!
+    </p>
+    
+    <p id="para2" ondblclick="doubleclick()">
+        This is the 2nd paragraph. Double-click on it to see an alert!
+    </p>
+    
+    <p id="para3">
+        This is the 3rd paragraph. Its background will change when you hover over the 1st paragraph!
+    </p>
+    
+    <p id="para4" onmouseover="resetPara4()" onmouseout="MouseOut()">
+        This is the 4th paragraph. Move your mouse out of this paragraph to see an alert!
+    </p>
+
+    <script>
+        let para4Alerted = false;
+        let para4Cooldown = false;
+
+        function welcome() {
+            alert("Welcome to my page!");
+        }
+
+        function Para1() {
+            document.getElementById("para1").style.backgroundColor = "lightblue";
+            document.getElementById("para3").style.backgroundColor = "lightcoral";
+        }
+
+        function Para1Out() {
+            document.getElementById("para1").style.backgroundColor = "";
+            document.getElementById("para3").style.backgroundColor = "";
+        }
+
+        function doubleclick() {
+            alert("You double clicked the 2nd paragraph!");
+        }
+
+        function resetPara4() {
+            para4Alerted = false;
+        }
+
+        function MouseOut() {
+            if (!para4Alerted && !para4Cooldown) {
+                alert("You moved your mouse out of the 4th paragraph!");
+                para4Alerted = true;
+                para4Cooldown = true;
+                
+                // 3000ms (3 second) cooldown
+                setTimeout(() => {
+                    para4Cooldown = false;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
